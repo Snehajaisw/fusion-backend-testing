@@ -27,17 +27,20 @@ app.use(
   cors({
     origin: [
       "http://localhost:3000",
-      "https://fusion-frontend-testing.vercel.app"
+      "https://fusion-frontend-testing.vercel.app",
     ],
     credentials: true,
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type"],
   })
 );
 
-
+app.options("*", cors());
 
 app.use(express.json());
+
+// routes
+app.use("/api/auth", authRoutes);
+
+
 
 // ------------------------------
 // ✅ Basic Routes
